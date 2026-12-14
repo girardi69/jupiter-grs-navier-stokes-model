@@ -2,27 +2,25 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8">
-  <title>Modello Navier-Stokes GRS Giove – Animazione Macchia Rossa</title>
+  <title>Simulazione non-modale NS – GRS Giove (config. A-E)</title>
   <style>
     body { font-family: system-ui, sans-serif; max-width: 1100px; margin: 2rem auto; padding: 0 1rem; background: #0a0a12; color: #eee; }
     h1 { color: #ff6b35; }
-    video, img { max-width: 100%; border-radius: 8px; box-shadow: 0 0 20px #ff6b3555; margin: 1rem 0; }
+    img, video { max-width: 100%; border-radius: 8px; box-shadow: 0 0 20px #ff6b3555; margin: 1rem 0; }
     .note { background: #1a1a2e; padding: 1rem; border-left: 4px solid #ff6b35; margin: 1.5rem 0; }
+    code { background: #1a1a2e; padding: 0.2rem 0.4rem; border-radius: 4px; }
   </style>
 </head>
 <body>
-  <h1>Instabilità da shear flow nella Great Red Spot di Giove</h1>
-  <p>Modello matematico basato sulle equazioni di Navier-Stokes linearizzate (approccio non-modale), ispirato a Gutishvili & Osmanov, arXiv:1812.07541.</p>
+  <h1>Instabilità non-modale da shear flow nella GRS</h1>
+  <p>Simulazione basata sulle equazioni di Navier-Stokes linearizzate (approccio non-modale) secondo Gutishvili & Osmanov, arXiv:1812.07541.</p>
   <div class="note">
-    Visualizzazione animata della Macchia Rossa con flussi a shear. Le configurazioni A–E rappresentano diverse intensità di shear di velocità tipiche della GRS.
+    Evoluzione del vettore d’onda <code>k(t)</code> indotta dalla matrice di shear e amplificazione dell’energia delle perturbazioni. Le cinque configurazioni A–E differiscono per intensità di shear e lunghezza d’onda iniziale.
   </div>
-  <h2>Animazione della Macchia Rossa</h2>
-  <p>Animazione generata a partire da immagini Juno, con motion dei flussi turbolenti ispirata al modello di shear flow.</p>
-  <p><em>(Carica il file video grs_animation.mp4 nella root del repository per visualizzarlo qui)</em></p>
-  <video controls loop autoplay muted width="100%">
-    <source src="grs_animation.mp4" type="video/mp4">
-    Il tuo browser non supporta il tag video.
-  </video>
-  <p><small>Modello semplificato a scopo dimostrativo. Il codice Python originale per le curve di energia è ancora disponibile come simulate_grs.py.</small></p>
+  <h2>Animazione dei campi di perturbazione</h2>
+  <p>Ogni pannello mostra il campo di velocità/densità ricostruito dal modo di Fourier che evolve secondo il meccanismo non-modale. Il colore indica l’ampiezza della perturbazione.</p>
+  <p><em>(Carica <code>grs_nonmodal_simulation.gif</code> nella root per visualizzarlo qui)</em></p>
+  <img src="grs_nonmodal_simulation.gif" alt="Simulazione non-modale configurazioni A-E">
+  <p><small>Modello lineare non-modale. Per la versione completa delle equazioni vedi il codice nel repository.</small></p>
 </body>
 </html>
